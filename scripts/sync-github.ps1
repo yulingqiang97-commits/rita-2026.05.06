@@ -31,8 +31,23 @@ if ($LASTEXITCODE -ne 0) {
     exit 1
 }
 
+$hasUnpushedCommits = $false
+$currentBranch = git branch --show-current
+$upstreamRef = git for-each-ref --format="%(upstream:short)" "refs/heads/$currentBranch"
+if ($upstreamRef) {
+    $aheadCount = git rev-list --count "$upstreamRef..HEAD"
+    if ($LASTEXITCODE -eq 0 -and [int]$aheadCount -gt 0) {
+        $hasUnpushedCommits = $true
+    }
+} else {
+    $commitCount = git rev-list --count HEAD 2>$null
+    if ($LASTEXITCODE -eq 0 -and [int]$commitCount -gt 0) {
+        $hasUnpushedCommits = $true
+    }
+}
+
 $hasChanges = git diff --cached --name-only
-if (-not $hasChanges) {
+if (-not $hasChanges -and -not $hasUnpushedCommits) {
     Write-Host "No staged changes. Repository is already up to date." -ForegroundColor Green
     exit 0
 }
@@ -49,10 +64,12 @@ if ($LASTEXITCODE -ne 0) {
     exit 1
 }
 
-git commit -m $CommitMessage
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "git commit failed." -ForegroundColor Red
-    exit 1
+if ($hasChanges) {
+    git commit -m $CommitMessage
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "git commit failed." -ForegroundColor Red
+        exit 1
+    }
 }
 
 git push -u origin main
