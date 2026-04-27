@@ -1,0 +1,7 @@
+interface:
+  display_name: "Rita Case Manager"
+  short_description: "犬肾病连续病例管理、日更追踪、方案归档与资料整理技能"
+  default_prompt: "Use $rita-case-manager to manage Rita's longitudinal canine nephrology updates, treatment tracking, and dated record keeping."
+
+policy:
+  allow_implicit_invocation: true

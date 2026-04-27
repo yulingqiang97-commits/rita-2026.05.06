@@ -1,0 +1,24 @@
+# System / Windows
+Thumbs.db
+Desktop.ini
+
+# Local cache
+Microsoft/
+
+# Thread / local runtime state
+THREAD.json
+
+# Office temp files
+~$*
+
+# Logs
+*.log
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Node / editor cache
+node_modules/
+.vscode/
+.idea/
