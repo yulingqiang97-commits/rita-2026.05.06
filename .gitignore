@@ -1,6 +1,8 @@
-# System / Windows
+# System / Windows / macOS
 Thumbs.db
 Desktop.ini
+.DS_Store
+ehthumbs.db
 
 # Local cache
 Microsoft/
@@ -11,12 +13,23 @@ THREAD.json
 # Office temp files
 ~$*
 
+# Temp / backup files
+*.tmp
+*.temp
+*.bak
+*.orig
+*.swp
+*.swo
+
 # Logs
 *.log
 
 # Python cache
 __pycache__/
 *.pyc
+.pytest_cache/
+.venv/
+venv/
 
 # Node / editor cache
 node_modules/

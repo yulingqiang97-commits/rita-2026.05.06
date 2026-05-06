@@ -6,6 +6,8 @@ Use this reference when you need to know where Rita case information belongs.
 
 - Keep the active memory file at workspace root as `CLAUDE.md`.
 - Treat the workspace as the source of truth for Rita's longitudinal chart.
+- Keep the primary handoff entry at workspace root as `00_打开这里_交接文档.md`.
+- Keep the Codex project instruction entry at workspace root as `AGENTS.md`.
 
 ## Folder roles
 
@@ -67,6 +69,15 @@ Use for:
 - original lab images
 - PDFs
 - raw source materials
+
+### `06_额外病例跟进`
+
+Use for:
+
+- non-Rita cases that still need longitudinal follow-up
+- separate case summaries
+- separate follow-up logs
+- raw materials for extra tracked cases
 
 ## Save discipline
 
