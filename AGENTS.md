@@ -7,12 +7,13 @@ This repository is a longitudinal canine nephrology case-management workspace fo
 Before doing substantive work in this repository, read these files in order:
 
 1. `00_打开这里_交接文档.md`
-2. `CLAUDE.md`
-3. `skill/rita-case-manager/SKILL.md`
-4. `03_方案与用药/Rita_方案变更记录.md`
-5. `03_方案与用药/Rita_当前用药正式表_2026-04-08.md`
-6. `03_方案与用药/Rita_三次检查总对比表_2026-04-06_2026-04-13_2026-04-27.md`
-7. `02_日更病程/Rita_日更记录.md`
+2. `01_规则流程/Rita_规则功能流程说明.md`
+3. `CLAUDE.md`
+4. `skill/rita-case-manager/SKILL.md`
+5. `03_方案与用药/Rita_方案变更记录.md`
+6. `03_方案与用药/Rita_当前用药正式表_2026-04-08.md`
+7. `03_方案与用药/Rita_三次检查总对比表_2026-04-06_2026-04-13_2026-04-27.md`
+8. `02_日更病程/Rita_日更记录.md`
 
 Treat this repository, not prior chat state, as the source of truth.
 
@@ -60,6 +61,10 @@ The first two should be tabular. The third should be brief clinician-style prose
 If there is a conflict between older files and the current handoff document, prefer:
 
 - `00_打开这里_交接文档.md`
+
+If workflow usage details are needed after the handoff document, prefer:
+
+- `01_规则流程/Rita_规则功能流程说明.md`
 
 Current known execution override that must be respected:
 
