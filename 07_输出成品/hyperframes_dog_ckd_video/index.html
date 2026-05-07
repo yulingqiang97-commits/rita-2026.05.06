@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #f5f2ea;
+        color: #22313a;
+        font-family: "Noto Sans JP", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #f5f2ea;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        padding: 96px 116px 84px;
+        background: #f5f2ea;
+        overflow: hidden;
+      }
+      .scene::before {
+        content: "";
+        position: absolute;
+        width: 680px;
+        height: 680px;
+        border-radius: 50%;
+        background: rgba(46, 124, 120, 0.1);
+        left: -210px;
+        top: -230px;
+      }
+      .scene::after {
+        content: "";
+        position: absolute;
+        width: 720px;
+        height: 720px;
+        border-radius: 50%;
+        background: rgba(183, 123, 58, 0.1);
+        right: -250px;
+        bottom: -280px;
+      }
+      .scene-content {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 34px;
+      }
+      .kicker {
+        font-size: 30px;
+        line-height: 1.3;
+        color: #2e7c78;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+      }
+      h1,
+      h2 {
+        margin: 0;
+        color: #22313a;
+        font-weight: 900;
+        letter-spacing: -0.035em;
+      }
+      h1 {
+        font-size: 108px;
+        line-height: 1.05;
+        max-width: 1200px;
+      }
+      h2 {
+        font-size: 74px;
+        line-height: 1.08;
+        max-width: 1500px;
+      }
+      .lead {
+        font-size: 38px;
+        line-height: 1.55;
+        max-width: 1260px;
+        color: #46565f;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        width: 100%;
+      }
+      .grid.two {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .card {
+        min-height: 228px;
+        border: 2px solid #d8d2c6;
+        border-radius: 18px;
+        background: #fffdf7;
+        padding: 34px 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        box-shadow: 0 18px 42px rgba(34, 49, 58, 0.07);
+      }
+      .card.small {
+        min-height: 172px;
+      }
+      .card h3 {
+        margin: 0;
+        color: #2e7c78;
+        font-size: 38px;
+        line-height: 1.15;
+        font-weight: 800;
+      }
+      .card.warn h3 {
+        color: #a84e4a;
+      }
+      .card.caution h3 {
+        color: #b77b3a;
+      }
+      .card p,
+      .bullet {
+        margin: 0;
+        font-size: 28px;
+        line-height: 1.46;
+        color: #33454f;
+      }
+      .band {
+        display: flex;
+        gap: 28px;
+        align-items: stretch;
+      }
+      .number {
+        width: 78px;
+        height: 78px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        background: #2e7c78;
+        color: #fffdf7;
+        font-family: "Cascadia Mono", Consolas, monospace;
+        font-size: 36px;
+        font-weight: 800;
+      }
+      .stat-row {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 26px;
+        align-items: center;
+        padding: 22px 28px;
+        border-bottom: 2px solid #e3ded4;
+        background: rgba(255, 253, 247, 0.75);
+        border-radius: 14px;
+      }
+      .stat-name {
+        font-size: 34px;
+        font-weight: 800;
+        color: #2e7c78;
+      }
+      .stat-desc {
+        font-size: 30px;
+        line-height: 1.42;
+        color: #33454f;
+      }
+      .footer {
+        position: absolute;
+        z-index: 4;
+        left: 116px;
+        bottom: 44px;
+        font-size: 24px;
+        color: #68777f;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 12px 18px;
+        border: 2px solid #d8d2c6;
+        border-radius: 999px;
+        background: #fffdf7;
+        color: #2e7c78;
+        font-size: 26px;
+        font-weight: 700;
+      }
+      .source {
+        font-size: 24px;
+        line-height: 1.45;
+        color: #6a777e;
+        max-width: 1320px;
+      }
+      .timeline {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        margin-top: 8px;
+      }
+      .pill {
+        padding: 20px 26px;
+        border-radius: 999px;
+        background: #fffdf7;
+        border: 2px solid #d8d2c6;
+        font-size: 30px;
+        font-weight: 800;
+        color: #2e7c78;
+      }
+      .arrow {
+        font-size: 42px;
+        color: #b77b3a;
+      }
+      .final-note {
+        width: 1280px;
+        padding: 48px 56px;
+        border-radius: 24px;
+        background: #fffdf7;
+        border: 2px solid #d8d2c6;
+        box-shadow: 0 20px 56px rgba(34, 49, 58, 0.08);
+      }
+      .final-note p {
+        font-size: 35px;
+        line-height: 1.55;
+        margin: 0;
+        color: #33454f;
+      }
+      .divider {
+        width: 150px;
+        height: 8px;
+        border-radius: 999px;
+        background: #b77b3a;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="62"
+      data-width="1920"
+      data-height="1080"
+    >
+      <section id="s1" class="scene clip" data-start="0" data-duration="7.8" data-track-index="1">
+        <div class="scene-content">
+          <div class="kicker">犬慢性肾病 CKD</div>
+          <h1>不是一个数值，<br />是一条长期管理线</h1>
+          <p class="lead">肾功能下降通常是慢性、渐进、不可逆的过程；真正能帮狗狗变稳的，是分期、控磷、控蛋白尿、血压和日常监测一起做。</p>
+          <div class="timeline">
+            <span class="pill">成因</span><span class="arrow">→</span>
+            <span class="pill">治疗</span><span class="arrow">→</span>
+            <span class="pill">维护</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="s2" class="scene clip" data-start="7.1" data-duration="8" data-track-index="2">
+        <div class="scene-content">
+          <div class="kicker">为什么会发生</div>
+          <h2>CKD 的本质：可工作的肾单位越来越少</h2>
+          <div class="grid">
+            <div class="card"><h3>年龄与慢性损伤</h3><p>很多病例不是突然坏掉，而是肾组织长期丢失，到一定程度才被发现。</p></div>
+            <div class="card"><h3>肾小球问题</h3><p>蛋白尿提示滤过屏障受损，长期会加重肾脏负担。</p></div>
+            <div class="card caution"><h3>AKI 叠加 CKD</h3><p>脱水、毒物、感染、低灌注或药物风险，可能让本来慢性的病突然失代偿。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="s3" class="scene clip" data-start="14.2" data-duration="8" data-track-index="3">
+        <div class="scene-content">
+          <div class="kicker">怎么判断严重程度</div>
+          <h2>不要只看肌酐：要把 5 类指标放在一起</h2>
+          <div class="grid two">
+            <div class="card small"><h3>BUN / CREA / SDMA</h3><p>判断氮质血症和肾功能趋势；水合、饮食和肌肉量都会影响解释。</p></div>
+            <div class="card small"><h3>尿比重 USG</h3><p>看尿浓缩能力。CKD 中低尿比重常提示肾脏保水能力下降。</p></div>
+            <div class="card small"><h3>UPC</h3><p>看蛋白尿。IRIS 和 Merck 都强调 CKD 要按蛋白尿亚分期。</p></div>
+            <div class="card small"><h3>血压</h3><p>CKD 犬需要测收缩压；高血压会伤肾，也会伤眼、脑、心。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="s4" class="scene clip" data-start="21.3" data-duration="8.4" data-track-index="4">
+        <div class="scene-content">
+          <div class="kicker">治疗不是“治愈”，而是控风险</div>
+          <h2>慢性肾病治疗的 4 根柱子</h2>
+          <div class="band">
+            <div class="card"><div class="number">1</div><h3>肾脏处方饮食</h3><p>低磷、适量优质蛋白、低钠，是稳定 CKD 的基础。</p></div>
+            <div class="card"><div class="number">2</div><h3>水合管理</h3><p>喝水、湿粮、必要时补液；要同时看尿量、呼吸和液体负荷。</p></div>
+            <div class="card"><div class="number">3</div><h3>控磷与控蛋白尿</h3><p>磷高时先饮食，必要时磷结合剂；蛋白尿常需 RAAS 药物。</p></div>
+            <div class="card"><div class="number">4</div><h3>控制并发症</h3><p>血压、恶心呕吐、酸中毒、贫血、电解质异常都要逐项处理。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="s5" class="scene clip" data-start="28.9" data-duration="8" data-track-index="5">
+        <div class="scene-content">
+          <div class="kicker">日常维护清单</div>
+          <h2>家里每天能做的事，比想象中重要</h2>
+          <div>
+            <div class="stat-row"><div class="stat-name">吃了多少</div><div class="stat-desc">记录实际克数，不只写“吃得还行”。食欲下降常早于化验恶化。</div></div>
+            <div class="stat-row"><div class="stat-name">喝水和尿量</div><div class="stat-desc">CKD 容易脱水，也可能出现尿量异常；变化比单次绝对值更重要。</div></div>
+            <div class="stat-row"><div class="stat-name">呕吐 / 大便</div><div class="stat-desc">恶心、呕吐、便秘会影响进食、水合和药物耐受。</div></div>
+            <div class="stat-row"><div class="stat-name">药物执行</div><div class="stat-desc">RAAS 药、磷结合剂、补液都要记录剂量和时间点。</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="s6" class="scene clip" data-start="36.0" data-duration="8" data-track-index="6">
+        <div class="scene-content">
+          <div class="kicker">复查节奏</div>
+          <h2>每次复查都在回答三个问题</h2>
+          <div class="grid">
+            <div class="card"><h3>肾值稳了吗？</h3><p>BUN、CREA、SDMA、尿比重一起看，区分肾性与肾前性波动。</p></div>
+            <div class="card"><h3>磷钙安全吗？</h3><p>高磷会推进 CKD 风险；钙偏高时要避免盲目叠加含钙补剂。</p></div>
+            <div class="card"><h3>药物耐受吗？</h3><p>替米沙坦/ACEI/ARB 后要看血压、肌酐、钾、食欲、精神和尿量。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="s7" class="scene clip" data-start="43.2" data-duration="8.4" data-track-index="7">
+        <div class="scene-content">
+          <div class="kicker">什么时候要升级处理</div>
+          <h2>这些不是“再观察一下”的信号</h2>
+          <div class="grid two">
+            <div class="card warn"><h3>不吃或反复吐</h3><p>持续拒食、频繁呕吐、明显恶心，会迅速影响水合和生活质量。</p></div>
+            <div class="card warn"><h3>尿量异常</h3><p>少尿、无尿、排尿困难或尿色明显异常，需要尽快就医。</p></div>
+            <div class="card warn"><h3>精神明显下降</h3><p>站不稳、塌陷、意识异常、呼吸急促都属于高风险。</p></div>
+            <div class="card caution"><h3>补液后异常</h3><p>补液包不吸收、咳嗽或呼吸变快，要考虑液体负荷问题。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="s8" class="scene clip" data-start="50.8" data-duration="8" data-track-index="8">
+        <div class="scene-content">
+          <div class="kicker">结合 Rita 的一句提醒</div>
+          <h2>Rita 当前最值得盯的，不是单个数字</h2>
+          <div class="final-note">
+            <p>她的重点是：BUN / CREA / PHOS / Ca 是否从反弹中回落，UPC 是否继续受控，替米沙坦 1/2片/天 后血压、钾和肌酐是否安全。复查结果出来后，再决定是否调整饮食、控磷、补液或药物。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="s9" class="scene clip" data-start="58" data-duration="4" data-track-index="9">
+        <div class="scene-content">
+          <div class="kicker">核心结论</div>
+          <h1>慢性肾病，<br />靠长期管理争取稳定。</h1>
+          <div class="divider"></div>
+          <p class="source">依据本项目资料整理：IRIS CKD 分期/犬治疗建议、Merck Veterinary Manual、OVC 营养资料、Rita 连续病历。仅作就医沟通辅助。</p>
+        </div>
+      </section>
+
+      <div class="footer">Rita 项目资料整理 | 犬慢性肾病科普视频</div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const scenes = ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"];
+      const starts = [0, 7.1, 14.2, 21.3, 28.9, 36.0, 43.2, 50.8, 58.0];
+      function addFrom(selector, vars, position) {
+        if (document.querySelector(selector)) {
+          tl.from(selector, { immediateRender: false, ...vars }, position);
+        }
+      }
+
+      scenes.forEach((id, index) => {
+        const start = starts[index];
+        addFrom(`#${id}`, { opacity: 0, filter: "blur(18px)", duration: 0.65, ease: "sine.inOut" }, start);
+        addFrom(`#${id} .kicker`, { y: 30, opacity: 0, duration: 0.48, ease: "power3.out" }, start + 0.18);
+        addFrom(`#${id} h1, #${id} h2`, { y: 58, opacity: 0, scale: 0.98, duration: 0.62, ease: "expo.out" }, start + 0.34);
+        addFrom(`#${id} .lead`, { y: 34, opacity: 0, duration: 0.55, ease: "power2.out" }, start + 0.62);
+        addFrom(`#${id} .source`, { y: 34, opacity: 0, duration: 0.55, ease: "power2.out" }, start + 0.62);
+        addFrom(`#${id} .final-note`, { y: 34, opacity: 0, duration: 0.55, ease: "power2.out" }, start + 0.62);
+        addFrom(`#${id} .card`, { y: 48, opacity: 0, scale: 0.97, stagger: 0.09, duration: 0.52, ease: "back.out(1.25)" }, start + 0.72);
+        addFrom(`#${id} .stat-row`, { x: -42, opacity: 0, stagger: 0.12, duration: 0.5, ease: "power3.out" }, start + 0.78);
+        addFrom(`#${id} .pill`, { y: 24, opacity: 0, stagger: 0.08, duration: 0.4, ease: "power2.out" }, start + 0.92);
+        addFrom(`#${id} .arrow`, { y: 24, opacity: 0, stagger: 0.08, duration: 0.4, ease: "power2.out" }, start + 0.92);
+        addFrom(`#${id} .divider`, { y: 24, opacity: 0, stagger: 0.08, duration: 0.4, ease: "power2.out" }, start + 0.92);
+      });
+      tl.to("#s9 .scene-content", { opacity: 0, y: -20, duration: 0.8, ease: "sine.inOut" }, 61.0);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
