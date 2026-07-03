@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Rita 寄养 A4 执行卡</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #eeeeee;
+      color: #222222;
+      font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 14mm 12mm;
+      background: #ffffff;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #444444;
+      padding-bottom: 6mm;
+      margin-bottom: 10mm;
+    }
+
+    .title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      margin-top: 3mm;
+      font-size: 13px;
+      color: #666666;
+    }
+
+    .date {
+      font-size: 14px;
+      color: #444444;
+      text-align: right;
+      line-height: 1.8;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 32mm 1fr;
+      gap: 6mm;
+      align-items: center;
+      margin-bottom: 11mm;
+    }
+
+    .label {
+      color: #ff4b4b;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .box {
+      min-height: 56mm;
+      border: 3px solid #444444;
+      border-radius: 2mm;
+      padding: 5mm 6mm;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3mm;
+    }
+
+    .line {
+      display: flex;
+      align-items: baseline;
+      gap: 3mm;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .check {
+      width: 6mm;
+      height: 6mm;
+      border: 2px solid #444444;
+      flex: 0 0 auto;
+      transform: translateY(1mm);
+    }
+
+    .em {
+      font-weight: 800;
+    }
+
+    .note {
+      margin-top: 3mm;
+      border: 2px dashed #999999;
+      padding: 4mm 5mm;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #333333;
+    }
+
+    .note-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 2mm;
+    }
+
+    .danger {
+      color: #d92727;
+      font-weight: 800;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="header">
+      <div>
+        <div class="title">Rita 寄养每日执行卡</div>
+        <div class="subtitle">只列当前需要执行的项目；不吃威胆舒、谷胱甘肽、替米沙坦；当前不补皮下液。</div>
+      </div>
+      <div class="date">
+        日期：2026-07-03<br>
+        用途：A4 打印贴墙 / 交接
+      </div>
+    </section>
+
+    <section class="row">
+      <div class="label">早晨</div>
+      <div class="box">
+        <div class="line"><span class="check"></span><span>早饭：肾脏处方主食，按当日方案喂。</span></div>
+        <div class="line"><span class="check"></span><span>碳酸镧 <span class="em">1/2 片</span>：碾碎成粉，拌少量主食，确认吃完。</span></div>
+        <div class="line"><span class="check"></span><span>利筋诺：按家里当前剂量，随餐，不加量。</span></div>
+        <div class="line"><span class="check"></span><span>贝那普利 <span class="em">10 mg</span>：早饭后，每天一次。</span></div>
+        <div class="line"><span class="check"></span><span>包醛氧淀粉 <span class="em">2 粒</span>：早饭后约 2 小时，尽量单独喂。</span></div>
+        <div class="line"><span class="check"></span><span>遛狗 <span class="em">1 次</span>：具体时间、路线、时长待确认。</span></div>
+      </div>
+    </section>
+
+    <section class="row">
+      <div class="label">中午</div>
+      <div class="box">
+        <div class="line"><span class="check"></span><span>午饭：肾脏处方主食；如果开罐头，优先中午一次吃完。</span></div>
+        <div class="line"><span class="check"></span><span>碳酸镧 <span class="em">1/2 片</span>：碾碎成粉，拌少量主食，确认吃完。</span></div>
+        <div class="line"><span class="check"></span><span>遛狗 <span class="em">1 次</span>：具体时间、路线、时长待确认。</span></div>
+      </div>
+    </section>
+
+    <section class="row">
+      <div class="label">晚上</div>
+      <div class="box">
+        <div class="line"><span class="check"></span><span>晚饭：肾脏处方主食，不额外加肉、不加零食。</span></div>
+        <div class="line"><span class="check"></span><span>碳酸镧 <span class="em">1/2 片</span>：碾碎成粉，拌少量主食，确认吃完。</span></div>
+        <div class="line"><span class="check"></span><span>包醛氧淀粉 <span class="em">2 粒</span>：晚饭后约 2 小时，尽量单独喂。</span></div>
+        <div class="line"><span class="check"></span><span>遛狗 <span class="em">1 次</span>：具体时间、路线、时长待确认。</span></div>
+      </div>
+    </section>
+
+    <section class="note">
+      <div class="note-title">喂食与零食提醒</div>
+      <div>主食只给肾脏处方干粮 / 肾脏处方罐头。若用 400-410g 大罐头：每天 1 整罐 + 干粮 80-110g。若只吃干粮：每天 230-260g。</div>
+      <div>鸡胸肉干 / 低脂肉干最多 5-10g/天；鸭胸肉、内脏、高盐零食、人吃食物、骨头不要给。</div>
+      <div class="danger">不要喂：威胆舒、谷胱甘肽、替米沙坦；当前不做皮下补液。不要自行喂止痛消炎药。</div>
+    </section>
+  </main>
+</body>
+</html>
