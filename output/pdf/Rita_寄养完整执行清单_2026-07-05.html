@@ -42,7 +42,7 @@
       align-items: flex-start;
       border-bottom: 2px solid #2f3c34;
       padding-bottom: 5mm;
-      margin-bottom: 7mm;
+      margin-bottom: 4mm;
     }
 
     h1 {
@@ -67,8 +67,8 @@
     }
 
     .alert {
-      margin: 0 0 7mm 0;
-      padding: 4mm 5mm;
+      margin: 0 0 4mm 0;
+      padding: 3mm 5mm;
       border: 2px solid #bd3e2f;
       background: #fff2ec;
       color: #8f261b;
@@ -80,7 +80,7 @@
     .day-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 6mm;
+      gap: 4mm;
     }
 
     .slot {
@@ -106,7 +106,7 @@
     .slot-box {
       border: 2px solid #2f3c34;
       border-radius: 4mm;
-      padding: 4mm 5mm;
+      padding: 2.5mm 4mm;
       background: #ffffff;
     }
 
@@ -114,8 +114,8 @@
       display: flex;
       gap: 3mm;
       align-items: flex-start;
-      font-size: 15px;
-      margin-bottom: 2.5mm;
+      font-size: 13.5px;
+      margin-bottom: 1.6mm;
     }
 
     .todo:last-child {
@@ -137,9 +137,9 @@
     }
 
     .section-title {
-      margin: 0 0 3mm 0;
+      margin: 0 0 2mm 0;
       color: #1f3528;
-      font-size: 21px;
+      font-size: 18px;
       font-weight: 900;
       border-left: 5mm solid #e75442;
       padding-left: 3mm;
@@ -148,9 +148,9 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 6mm;
+      margin-bottom: 4mm;
       background: #ffffff;
-      font-size: 13px;
+      font-size: 12px;
     }
 
     th {
@@ -162,7 +162,7 @@
     th,
     td {
       border: 1px solid #bfc8c1;
-      padding: 2.5mm 3mm;
+      padding: 2mm 2.5mm;
       vertical-align: top;
     }
 
@@ -173,22 +173,29 @@
       margin-top: 2mm;
     }
 
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4mm;
+      margin-top: 2mm;
+    }
+
     .card {
       border: 2px solid #d7d2c8;
       background: #ffffff;
       border-radius: 4mm;
-      padding: 4mm;
-      min-height: 42mm;
+      padding: 3mm;
+      min-height: 32mm;
     }
 
     ul {
       margin: 0;
       padding-left: 5mm;
-      font-size: 13px;
+      font-size: 12px;
     }
 
     li {
-      margin-bottom: 2mm;
+      margin-bottom: 1.2mm;
     }
 
     .danger {
@@ -237,7 +244,7 @@
     </header>
 
     <div class="alert">
-      贝那普利全天总量 15mg：早饭后 10mg，晚饭后 5mg。不要额外补喂。
+      贝那普利全天总量 15mg：早饭后 10mg，午饭后 5mg。包醛氧淀粉 4 粒只和晚饭同餐。
     </div>
 
     <main class="day-grid">
@@ -246,9 +253,8 @@
         <div class="slot-box">
           <div class="todo"><span class="check"></span><span>早饭：只给肾脏处方干粮 / 肾脏处方罐头，按第 2 页喂食方案执行。</span></div>
           <div class="todo"><span class="check"></span><span>碳酸镧 <span class="strong">1/2 片</span>：碾碎成粉，拌少量主食，确认吃完。</span></div>
-          <div class="todo"><span class="check"></span><span>利筋诺：按家里当前剂量，随餐，不加量、不换品牌。</span></div>
+          <div class="todo"><span class="check"></span><span>利筋诺 <span class="strong">2 粒</span>：随早饭，不加量、不换品牌。</span></div>
           <div class="todo"><span class="check"></span><span>贝那普利 <span class="strong">10mg</span>：早饭后喂。</span></div>
-          <div class="todo"><span class="check"></span><span>包醛氧淀粉 <span class="strong">2 粒</span>：早饭后约 2 小时，尽量单独喂。</span></div>
           <div class="todo"><span class="check"></span><span>遛狗 1 次：慢走 10-15 分钟，约 500-800 米。</span></div>
         </div>
       </section>
@@ -257,7 +263,8 @@
         <div class="slot-label">中午</div>
         <div class="slot-box">
           <div class="todo"><span class="check"></span><span>午饭：肾脏处方主食。如果开罐头，优先中午一次吃完。</span></div>
-          <div class="todo"><span class="check"></span><span>碳酸镧 <span class="strong">1/2 片</span>：碾碎成粉，拌少量主食，确认吃完。</span></div>
+          <div class="todo"><span class="check"></span><span>碳酸镧 <span class="strong">1 片</span>：碾碎成粉，拌少量主食，确认吃完。</span></div>
+          <div class="todo"><span class="check"></span><span>贝那普利 <span class="strong">5mg</span>：午饭后喂。</span></div>
           <div class="todo"><span class="check"></span><span>遛狗 1 次：慢走 5-10 分钟，约 300-500 米。</span></div>
         </div>
       </section>
@@ -266,9 +273,8 @@
         <div class="slot-label">晚上</div>
         <div class="slot-box">
           <div class="todo"><span class="check"></span><span>晚饭：只给肾脏处方干粮 / 肾脏处方罐头，不额外加肉、不加零食。</span></div>
-          <div class="todo"><span class="check"></span><span>碳酸镧 <span class="strong">1/2 片</span>：碾碎成粉，拌少量主食，确认吃完。</span></div>
-          <div class="todo"><span class="check"></span><span>贝那普利 <span class="strong">5mg</span>：晚饭后喂。</span></div>
-          <div class="todo"><span class="check"></span><span>包醛氧淀粉 <span class="strong">2 粒</span>：晚饭后约 2 小时，尽量单独喂。</span></div>
+          <div class="todo"><span class="check"></span><span>包醛氧淀粉 <span class="strong">4 粒</span>：和晚饭一起拌着吃，不分两次。</span></div>
+          <div class="todo"><span class="check"></span><span>这顿不放碳酸镧、贝那普利、利筋诺。</span></div>
           <div class="todo"><span class="check"></span><span>遛狗 1 次：慢走 10-15 分钟，约 500-800 米。</span></div>
         </div>
       </section>
@@ -306,23 +312,23 @@
         <tr>
           <td>只吃干粮</td>
           <td>肾脏处方干粮 230-260g/天</td>
-          <td>早 75-85g，中 75-85g，晚 80-90g</td>
+          <td>早 95-110g，中 95-110g，晚 40-50g</td>
         </tr>
         <tr>
           <td>大罐头混合</td>
           <td>400-410g 罐头 1 整罐/天 + 干粮 80-110g/天</td>
-          <td>早干粮 40-50g，中午 1 整罐，晚干粮 40-60g</td>
+          <td>早干粮 60-70g，中午 1 整罐，晚干粮 20-40g</td>
         </tr>
         <tr>
           <td>小罐头混合</td>
           <td>180-220g 罐头 1 整罐/天 + 干粮 150-180g/天</td>
-          <td>早干粮 50-60g，中午 1 整罐，晚干粮 100-120g</td>
+          <td>早干粮 70-80g，中午 1 整罐 + 干粮 40-50g，晚干粮 40-50g</td>
         </tr>
       </tbody>
     </table>
     <p>罐头打开后当天吃完，不留到第二天。任选一种喂法执行，不要额外加餐。</p>
 
-    <div class="two-col">
+    <div class="info-grid">
       <section class="card">
         <h2 class="section-title">零食上限</h2>
         <ul>
@@ -344,9 +350,7 @@
           <li class="danger">只慢走，不跑、不玩球、不跳、不爬长楼梯。</li>
         </ul>
       </section>
-    </div>
 
-    <div class="two-col">
       <section class="card">
         <h2 class="section-title">必须联系主人</h2>
         <ul>
@@ -362,9 +366,10 @@
       <section class="card">
         <h2 class="section-title">药物提醒</h2>
         <ul>
-          <li>碳酸镧必须碾碎，随主食吃。</li>
-          <li>包醛氧淀粉尽量和其他口服药间隔约 2 小时。</li>
-          <li>贝那普利总量 15mg/天，不多喂、不漏喂。</li>
+          <li>碳酸镧必须碾碎，早饭 1/2 片，午饭 1 片。</li>
+          <li>包醛氧淀粉 4 粒只和晚饭同餐，不分两次。</li>
+          <li>贝那普利总量 15mg/天：早饭后 10mg，午饭后 5mg。</li>
+          <li>利筋诺 2 粒/天，随早饭。</li>
           <li class="danger">不要自行给止痛消炎药、人药、抗生素或保健品。</li>
         </ul>
       </section>

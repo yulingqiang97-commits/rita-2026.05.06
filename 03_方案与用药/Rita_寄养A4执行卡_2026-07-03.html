@@ -61,12 +61,12 @@
       grid-template-columns: 32mm 1fr;
       gap: 6mm;
       align-items: center;
-      margin-bottom: 11mm;
+      margin-bottom: 6mm;
     }
 
     .label {
       color: #ff4b4b;
-      font-size: 38px;
+      font-size: 32px;
       font-weight: 700;
       letter-spacing: 2px;
       text-align: right;
@@ -74,20 +74,20 @@
     }
 
     .box {
-      min-height: 56mm;
+      min-height: 41mm;
       border: 3px solid #444444;
       border-radius: 2mm;
       padding: 5mm 6mm;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 3mm;
+      gap: 2mm;
     }
 
     .line {
       display: flex;
       align-items: baseline;
       gap: 3mm;
-      font-size: 18px;
+      font-size: 16px;
       line-height: 1.35;
     }
 
@@ -155,9 +155,8 @@
       <div class="box">
         <div class="line"><span class="check"></span><span>早饭：肾脏处方主食，按当日方案喂。</span></div>
         <div class="line"><span class="check"></span><span>碳酸镧 <span class="em">1/2 片</span>：碾碎成粉，拌少量主食，确认吃完。</span></div>
-        <div class="line"><span class="check"></span><span>利筋诺：按家里当前剂量，随餐，不加量。</span></div>
+        <div class="line"><span class="check"></span><span>利筋诺 <span class="em">2 粒</span>：随早饭。</span></div>
         <div class="line"><span class="check"></span><span>贝那普利 <span class="em">10 mg</span>：早饭后喂。</span></div>
-        <div class="line"><span class="check"></span><span>包醛氧淀粉 <span class="em">2 粒</span>：早饭后约 2 小时，尽量单独喂。</span></div>
         <div class="line"><span class="check"></span><span>遛狗 <span class="em">1 次</span>：慢走 10-15 分钟，约 500-800 米。</span></div>
       </div>
     </section>
@@ -166,7 +165,8 @@
       <div class="label">中午</div>
       <div class="box">
         <div class="line"><span class="check"></span><span>午饭：肾脏处方主食；如果开罐头，优先中午一次吃完。</span></div>
-        <div class="line"><span class="check"></span><span>碳酸镧 <span class="em">1/2 片</span>：碾碎成粉，拌少量主食，确认吃完。</span></div>
+        <div class="line"><span class="check"></span><span>碳酸镧 <span class="em">1 片</span>：碾碎成粉，拌少量主食，确认吃完。</span></div>
+        <div class="line"><span class="check"></span><span>贝那普利 <span class="em">5 mg</span>：午饭后喂。</span></div>
         <div class="line"><span class="check"></span><span>遛狗 <span class="em">1 次</span>：慢走 5-10 分钟，约 300-500 米。</span></div>
       </div>
     </section>
@@ -175,9 +175,8 @@
       <div class="label">晚上</div>
       <div class="box">
         <div class="line"><span class="check"></span><span>晚饭：肾脏处方主食，不额外加肉、不加零食。</span></div>
-        <div class="line"><span class="check"></span><span>碳酸镧 <span class="em">1/2 片</span>：碾碎成粉，拌少量主食，确认吃完。</span></div>
-        <div class="line"><span class="check"></span><span>贝那普利 <span class="em">5 mg</span>：晚饭后喂。</span></div>
-        <div class="line"><span class="check"></span><span>包醛氧淀粉 <span class="em">2 粒</span>：晚饭后约 2 小时，尽量单独喂。</span></div>
+        <div class="line"><span class="check"></span><span>包醛氧淀粉 <span class="em">4 粒</span>：和晚饭一起拌着吃。</span></div>
+        <div class="line"><span class="check"></span><span>这顿不放碳酸镧、贝那普利、利筋诺。</span></div>
         <div class="line"><span class="check"></span><span>遛狗 <span class="em">1 次</span>：慢走 10-15 分钟，约 500-800 米。</span></div>
       </div>
     </section>
@@ -185,7 +184,10 @@
     <section class="note">
       <div class="note-title">喂食与零食提醒</div>
       <div>主食只给肾脏处方干粮 / 肾脏处方罐头。若用 400-410g 大罐头：每天 1 整罐 + 干粮 80-110g。若只吃干粮：每天 230-260g。</div>
-      <div>贝那普利全天总量 15mg：早饭后 10mg，晚饭后 5mg，不要额外补喂。</div>
+      <div>贝那普利全天总量 15mg：早饭后 10mg，午饭后 5mg，不要额外补喂。</div>
+      <div>碳酸镧全天总量 1.5 片：早饭 1/2 片，午饭 1 片，必须碾碎拌主食。</div>
+      <div>包醛氧淀粉全天 4 粒：只和晚饭一起拌，不分两次。</div>
+      <div>利筋诺按 2 粒/天随早饭；若软便、反胃或食欲下降，先联系主人。</div>
       <div>鸡胸肉干 / 低脂肉干最多 5-10g/天；鸭胸肉、内脏、高盐零食、人吃食物、骨头不要给。</div>
       <div>遛狗只慢走，不跑、不玩球、不跳。当天精神差、天气热、喘得明显或又瘸，就缩短到 5 分钟内并联系主人。</div>
       <div class="danger">不要自行加药，不要自行喂止痛消炎药。异常情况及时联系主人。</div>
