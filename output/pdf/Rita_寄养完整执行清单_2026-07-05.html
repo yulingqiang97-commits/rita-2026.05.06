@@ -2,11 +2,11 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <title>Rita 寄养完整执行清单 2026-07-05</title>
+  <title>Rita 寄养每日喂药与喂食清单</title>
   <style>
     @page {
       size: A4;
-      margin: 12mm;
+      margin: 13mm;
     }
 
     * {
@@ -15,205 +15,148 @@
 
     body {
       margin: 0;
-      background: #f3f0e9;
-      color: #222222;
+      background: #f4f1ea;
+      color: #202420;
       font-family: "Microsoft YaHei", "Noto Sans CJK SC", "SimHei", sans-serif;
-      line-height: 1.45;
+      line-height: 1.55;
     }
 
     .page {
       width: 210mm;
       min-height: 297mm;
       margin: 0 auto;
-      padding: 12mm;
+      padding: 13mm;
       background: #fffdf8;
-      page-break-after: always;
-      position: relative;
-    }
-
-    .page:last-child {
-      page-break-after: auto;
     }
 
     .header {
       display: flex;
       justify-content: space-between;
-      gap: 10mm;
-      align-items: flex-start;
-      border-bottom: 2px solid #2f3c34;
-      padding-bottom: 5mm;
-      margin-bottom: 4mm;
+      gap: 12mm;
+      border-bottom: 2px solid #27372e;
+      padding-bottom: 6mm;
+      margin-bottom: 5mm;
     }
 
     h1 {
       margin: 0;
-      color: #1f3528;
-      font-size: 28px;
+      font-size: 27px;
+      color: #1c3227;
       letter-spacing: 1px;
     }
 
     .subtitle {
       margin-top: 2mm;
-      color: #5b665f;
+      color: #5a615c;
       font-size: 13px;
     }
 
     .meta {
-      min-width: 50mm;
-      color: #4f5852;
+      min-width: 48mm;
+      text-align: right;
+      color: #4f5752;
       font-size: 13px;
       line-height: 1.8;
-      text-align: right;
     }
 
-    .alert {
-      margin: 0 0 4mm 0;
-      padding: 3mm 5mm;
-      border: 2px solid #bd3e2f;
-      background: #fff2ec;
-      color: #8f261b;
-      font-size: 16px;
-      font-weight: 800;
-      border-radius: 3mm;
-    }
-
-    .day-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 4mm;
-    }
-
-    .slot {
-      display: grid;
-      grid-template-columns: 28mm 1fr;
-      gap: 5mm;
-      align-items: stretch;
-    }
-
-    .slot-label {
-      border-radius: 4mm;
-      background: #e75442;
-      color: #ffffff;
-      font-size: 28px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      letter-spacing: 2px;
-      writing-mode: vertical-rl;
-    }
-
-    .slot-box {
-      border: 2px solid #2f3c34;
-      border-radius: 4mm;
-      padding: 2.5mm 4mm;
-      background: #ffffff;
-    }
-
-    .todo {
-      display: flex;
-      gap: 3mm;
-      align-items: flex-start;
-      font-size: 13.5px;
-      margin-bottom: 1.6mm;
-    }
-
-    .todo:last-child {
-      margin-bottom: 0;
-    }
-
-    .check {
-      width: 5.5mm;
-      height: 5.5mm;
-      border: 2px solid #2f3c34;
-      border-radius: 1mm;
-      flex: 0 0 auto;
-      margin-top: 0.4mm;
-    }
-
-    .strong {
-      font-weight: 900;
-      color: #111111;
+    .section {
+      margin-bottom: 7mm;
     }
 
     .section-title {
+      margin: 0 0 3mm 0;
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+      font-size: 20px;
+      color: #1c3227;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4mm;
+      height: 8mm;
+      display: inline-block;
+      background: #e45442;
+      border-radius: 1mm;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3mm;
+    }
+
+    .card {
+      border: 1.5px solid #cfc7ba;
+      border-radius: 4mm;
+      background: #ffffff;
+      padding: 3mm;
+      min-height: 36mm;
+    }
+
+    .card h3 {
       margin: 0 0 2mm 0;
-      color: #1f3528;
       font-size: 18px;
-      font-weight: 900;
-      border-left: 5mm solid #e75442;
-      padding-left: 3mm;
+      color: #d33e2f;
+    }
+
+    .item {
+      margin-bottom: 1.2mm;
+      font-size: 13.5px;
+    }
+
+    .dose {
+      font-weight: 800;
+      color: #111111;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 4mm;
       background: #ffffff;
-      font-size: 12px;
+      font-size: 13px;
     }
 
     th {
-      background: #2f3c34;
+      background: #27372e;
       color: #ffffff;
       font-weight: 800;
     }
 
     th,
     td {
-      border: 1px solid #bfc8c1;
-      padding: 2mm 2.5mm;
+      border: 1px solid #c6cec8;
+      padding: 1.8mm 2.5mm;
       vertical-align: top;
     }
 
     .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 7mm;
-      margin-top: 2mm;
-    }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4mm;
-      margin-top: 2mm;
-    }
-
-    .card {
-      border: 2px solid #d7d2c8;
-      background: #ffffff;
-      border-radius: 4mm;
-      padding: 3mm;
-      min-height: 32mm;
+      gap: 5mm;
     }
 
     ul {
       margin: 0;
       padding-left: 5mm;
-      font-size: 12px;
+      font-size: 13px;
     }
 
     li {
-      margin-bottom: 1.2mm;
+      margin-bottom: 1.5mm;
+    }
+
+    .note {
+      border: 1.5px solid #cfc7ba;
+      border-radius: 4mm;
+      background: #ffffff;
+      padding: 4mm;
     }
 
     .danger {
-      color: #bf2f22;
-      font-weight: 900;
-    }
-
-    .footer {
-      position: absolute;
-      left: 12mm;
-      right: 12mm;
-      bottom: 7mm;
-      border-top: 1px solid #c8c1b8;
-      padding-top: 2mm;
-      color: #73756f;
-      font-size: 11px;
-      display: flex;
-      justify-content: space-between;
+      color: #cf2f22;
+      font-weight: 800;
     }
 
     @media print {
@@ -230,117 +173,124 @@
   </style>
 </head>
 <body>
-  <section class="page">
+  <main class="page">
     <header class="header">
       <div>
-        <h1>Rita 寄养完整执行清单</h1>
-        <div class="subtitle">给寄养照护人使用。按早晨、中午、晚上三块执行，不自行加药或加餐。</div>
+        <h1>Rita 寄养每日喂药与喂食清单</h1>
+        <div class="subtitle">按早晨、中午、晚上执行。主食只用肾脏处方干粮 / 处方罐头。</div>
       </div>
       <div class="meta">
         更新：2026-07-05<br>
         Rita：犬，母，约 28.3kg<br>
-        用途：寄养交接 / A4 打印
+        用途：寄养交接
       </div>
     </header>
 
-    <div class="alert">
-      贝那普利全天总量 15mg：早饭后 10mg，午饭后 5mg。包醛氧淀粉 4 粒只和晚饭同餐。
-    </div>
-
-    <main class="day-grid">
-      <section class="slot">
-        <div class="slot-label">早晨</div>
-        <div class="slot-box">
-          <div class="todo"><span class="check"></span><span>早饭：只给肾脏处方干粮 / 肾脏处方罐头，按第 2 页喂食方案执行。</span></div>
-          <div class="todo"><span class="check"></span><span>碳酸镧 <span class="strong">1/2 片</span>：碾碎成粉，拌少量主食，确认吃完。</span></div>
-          <div class="todo"><span class="check"></span><span>利筋诺 <span class="strong">2 粒</span>：随早饭，不加量、不换品牌。</span></div>
-          <div class="todo"><span class="check"></span><span>贝那普利 <span class="strong">10mg</span>：早饭后喂。</span></div>
-          <div class="todo"><span class="check"></span><span>遛狗 1 次：慢走 10-15 分钟，约 500-800 米。</span></div>
+    <section class="section">
+      <h2 class="section-title">每日固定安排</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>早晨</h3>
+          <div class="item">早饭：按喂食方案</div>
+          <div class="item">碳酸镧：<span class="dose">1 片</span>，碾碎拌少量主食</div>
+          <div class="item">利筋诺：<span class="dose">1 粒</span>，随早饭</div>
+          <div class="item">贝那普利：<span class="dose">15 mg</span>，早饭后喂</div>
+          <div class="item">遛狗：慢走 <span class="dose">10-15 分钟</span></div>
         </div>
-      </section>
 
-      <section class="slot">
-        <div class="slot-label">中午</div>
-        <div class="slot-box">
-          <div class="todo"><span class="check"></span><span>午饭：肾脏处方主食。如果开罐头，优先中午一次吃完。</span></div>
-          <div class="todo"><span class="check"></span><span>碳酸镧 <span class="strong">1 片</span>：碾碎成粉，拌少量主食，确认吃完。</span></div>
-          <div class="todo"><span class="check"></span><span>贝那普利 <span class="strong">5mg</span>：午饭后喂。</span></div>
-          <div class="todo"><span class="check"></span><span>遛狗 1 次：慢走 5-10 分钟，约 300-500 米。</span></div>
+        <div class="card">
+          <h3>中午</h3>
+          <div class="item">午饭：按喂食方案</div>
+          <div class="item">碳酸镧：<span class="dose">1 片</span>，碾碎拌少量主食</div>
+          <div class="item">遛狗：慢走 <span class="dose">5-10 分钟</span></div>
         </div>
-      </section>
 
-      <section class="slot">
-        <div class="slot-label">晚上</div>
-        <div class="slot-box">
-          <div class="todo"><span class="check"></span><span>晚饭：只给肾脏处方干粮 / 肾脏处方罐头，不额外加肉、不加零食。</span></div>
-          <div class="todo"><span class="check"></span><span>包醛氧淀粉 <span class="strong">4 粒</span>：和晚饭一起拌着吃，不分两次。</span></div>
-          <div class="todo"><span class="check"></span><span>这顿不放碳酸镧、贝那普利、利筋诺。</span></div>
-          <div class="todo"><span class="check"></span><span>遛狗 1 次：慢走 10-15 分钟，约 500-800 米。</span></div>
+        <div class="card">
+          <h3>晚上</h3>
+          <div class="item">晚饭：按喂食方案</div>
+          <div class="item">包醛氧淀粉：<span class="dose">4 粒</span>，和晚饭一起拌着吃</div>
+          <div class="item">遛狗：慢走 <span class="dose">10-15 分钟</span></div>
         </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <span>第 1 页：每日执行</span>
-      <span>异常情况及时联系主人</span>
-    </footer>
-  </section>
-
-  <section class="page">
-    <header class="header">
-      <div>
-        <h1>喂食、遛狗与异常联系</h1>
-        <div class="subtitle">保持稳定，比临时加餐更重要。不要自行给人药、止痛药或消炎药。</div>
       </div>
-      <div class="meta">
-        更新：2026-07-05<br>
-        主食：肾脏处方粮 / 处方罐<br>
-        每天遛狗：3 次慢走
-      </div>
-    </header>
+    </section>
 
-    <h2 class="section-title">每天喂多少</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>喂法</th>
-          <th>每日总量</th>
-          <th>分配建议</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>只吃干粮</td>
-          <td>肾脏处方干粮 230-260g/天</td>
-          <td>早 95-110g，中 95-110g，晚 40-50g</td>
-        </tr>
-        <tr>
-          <td>大罐头混合</td>
-          <td>400-410g 罐头 1 整罐/天 + 干粮 80-110g/天</td>
-          <td>早干粮 60-70g，中午 1 整罐，晚干粮 20-40g</td>
-        </tr>
-        <tr>
-          <td>小罐头混合</td>
-          <td>180-220g 罐头 1 整罐/天 + 干粮 150-180g/天</td>
-          <td>早干粮 70-80g，中午 1 整罐 + 干粮 40-50g，晚干粮 40-50g</td>
-        </tr>
-      </tbody>
-    </table>
-    <p>罐头打开后当天吃完，不留到第二天。任选一种喂法执行，不要额外加餐。</p>
+    <section class="section">
+      <h2 class="section-title">每日总量</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>项目</th>
+            <th>每日总量</th>
+            <th>执行方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>贝那普利</td>
+            <td>15 mg/天</td>
+            <td>早饭后一次喂</td>
+          </tr>
+          <tr>
+            <td>碳酸镧</td>
+            <td>2 片/天</td>
+            <td>早饭 1 片，午饭 1 片</td>
+          </tr>
+          <tr>
+            <td>包醛氧淀粉</td>
+            <td>4 粒/天</td>
+            <td>晚饭同餐一次喂</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-    <div class="info-grid">
-      <section class="card">
+    <section class="section">
+      <h2 class="section-title">每天喂多少</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>喂法</th>
+            <th>每日总量</th>
+            <th>分配建议</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>只吃干粮</td>
+            <td>肾脏处方干粮 230-260g/天</td>
+            <td>早 95-110g，中 95-110g，晚 40-50g</td>
+          </tr>
+          <tr>
+            <td>大罐头混合</td>
+            <td>400-410g 罐头 1 整罐/天 + 干粮 80-110g/天</td>
+            <td>早干粮 60-70g，中午 1 整罐，晚干粮 20-40g</td>
+          </tr>
+          <tr>
+            <td>小罐头混合</td>
+            <td>180-220g 罐头 1 整罐/天 + 干粮 150-180g/天</td>
+            <td>早干粮 70-80g，中午 1 整罐 + 干粮 40-50g，晚干粮 40-50g</td>
+          </tr>
+          <tr>
+            <td>说明</td>
+            <td colspan="2">罐头打开后当天吃完，不留到第二天。任选一种喂法执行，不要额外加餐。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section two-col">
+      <div class="note">
         <h2 class="section-title">零食上限</h2>
         <ul>
           <li>最好不喂零食。</li>
-          <li>鸡胸肉干 / 低脂肉干：最多 5-10g/天。</li>
-          <li>水煮鸡胸肉：最多 20-30g/天。</li>
+          <li>鸡胸肉干 / 鸭胸肉干 / 低脂肉干：最多 5-10g/天。</li>
+          <li>水煮鸡胸肉 / 水煮鸭胸肉：最多 20-30g/天。</li>
           <li>白水煮蛋清：半个到 1 个/天。</li>
-          <li class="danger">不要给鸭胸肉、内脏、骨头、高盐零食、人吃食物。</li>
+          <li class="danger">不要给内脏、骨头、高盐零食、人吃食物。</li>
         </ul>
-      </section>
+      </div>
 
-      <section class="card">
+      <div class="note">
         <h2 class="section-title">遛狗要求</h2>
         <ul>
           <li>早晨：10-15 分钟，约 500-800 米。</li>
@@ -349,36 +299,38 @@
           <li>每天总量约 25-40 分钟，1.3-2.1 公里。</li>
           <li class="danger">只慢走，不跑、不玩球、不跳、不爬长楼梯。</li>
         </ul>
-      </section>
+      </div>
+    </section>
 
-      <section class="card">
-        <h2 class="section-title">必须联系主人</h2>
+    <section class="section two-col">
+      <div class="note">
+        <h2 class="section-title">每日监控</h2>
+        <table>
+          <tbody>
+            <tr>
+              <td>饮水量</td>
+              <td>记录当天总饮水量，单位 mL。</td>
+            </tr>
+            <tr>
+              <td>尿量</td>
+              <td>记录排尿次数；如果明显尿少、尿特别多、憋不住尿，也记录。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <h2 class="section-title">需要联系主人</h2>
         <ul>
           <li>不吃饭或连续呕吐。</li>
           <li>精神明显变差。</li>
-          <li>尿量明显减少，或频繁憋不住尿。</li>
+          <li>尿量明显减少。</li>
           <li>突然更瘸，或完全不敢踩地。</li>
           <li>咳嗽、喘、呼吸急促。</li>
           <li>黑便、血尿、严重腹泻。</li>
         </ul>
-      </section>
-
-      <section class="card">
-        <h2 class="section-title">药物提醒</h2>
-        <ul>
-          <li>碳酸镧必须碾碎，早饭 1/2 片，午饭 1 片。</li>
-          <li>包醛氧淀粉 4 粒只和晚饭同餐，不分两次。</li>
-          <li>贝那普利总量 15mg/天：早饭后 10mg，午饭后 5mg。</li>
-          <li>利筋诺 2 粒/天，随早饭。</li>
-          <li class="danger">不要自行给止痛消炎药、人药、抗生素或保健品。</li>
-        </ul>
-      </section>
-    </div>
-
-    <footer class="footer">
-      <span>第 2 页：喂食与注意事项</span>
-      <span>打印前确认药片已按早晚分装</span>
-    </footer>
-  </section>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
